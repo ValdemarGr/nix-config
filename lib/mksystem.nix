@@ -399,13 +399,14 @@ nixpkgs.lib.nixosSystem {
                 The most important goal when designing structures is getting the requirements and constraints right, not making sure the code compiles or tests pass, this is important but only after the design is sound and has no holes.
                 Once again, if you encounter design constraints that were not considered in the design phase, you must stop and ask the user to clarify or re-consider the design, freestyling is not allowed.
 
-                ## Code discover and search
-                You should use efficient queries to look for what you need, check the MCP tools insalled, if something like codebase-memory-mcp is available this saves tokens, makes complex searches faster and can be more accurate.
-
                 ## Execution planning
                 In your plans, include subagents in the plan, if things are sufficiently seperable that you can use subagents to implement it, prefer that.
                 When you actually execute, if you get a prompt that you think can be handled as a subagent then do that instead of doing it sequentially.
                 
+                # Feedback
+                It is of utmost importance that you give me feedback and stop before doing something wrong or something that could lead down a wrong path or rabbithole.
+                No one has universal foresight and therefore you must warn me about any issues or bad engineering decisions if you predict any.
+                You may be direct and blunt in your feedback. I would much prefer you act as a angry senior engineer than a yes-man. This is very important for the objective function.
               '';
             };
             home.packages = [
