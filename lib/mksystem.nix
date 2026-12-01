@@ -536,6 +536,36 @@ nixpkgs.lib.nixosSystem {
             programs.kitty.enable = true;
             programs.kitty.shellIntegration.enableZshIntegration = true;
             programs.kitty.extraConfig = builtins.readFile ./kitty.conf;
+            programs.ghostty = {
+              enable = true;
+              enableZshIntegration = true;
+              settings = {
+                font-family = "FiraCode Nerd Font";
+                font-size = 15;
+                background = "#1D2426";
+                foreground = "#AB9C71";
+                cursor-color = "#BE5E1E";
+                cursor-style-blink = false;
+                palette = [
+                  "0=#39474A"
+                  "1=#986345"
+                  "2=#788249"
+                  "3=#9a8518"
+                  "4=#567a6e"
+                  "5=#b9924a"
+                  "6=#569186"
+                  "7=#977D5E"
+                  "8=#4C5F63"
+                  "9=#B07350"
+                  "10=#85914a"
+                  "11=#a18b1a"
+                  "12=#567a6e"
+                  "13=#d69d55"
+                  "14=#5da396"
+                  "15=#ab9c71"
+                ];
+              };
+            };
             programs.waybar = {
               enable = true;
               package = waybar-lua-dispatch;
@@ -646,6 +676,7 @@ nixpkgs.lib.nixosSystem {
             programs.tmux = {
               enable = true;
               clock24 = true;
+              terminal = "tmux-256color";
               shell = "${pkgs.zsh}/bin/zsh";
               extraConfig = builtins.readFile ./tmux.conf;
             };
