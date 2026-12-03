@@ -62,6 +62,7 @@ vim.cmd [[let g:ftplugin_sql_omni_key = '<C-j>']]
 
 vim.opt.diffopt:append({
   "algorithm:histogram",
+  "hiddenoff",
   "iwhiteall",
   "iblank",
   "linematch:60",
